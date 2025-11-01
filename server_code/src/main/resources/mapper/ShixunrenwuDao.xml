@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cl.dao.ShixunrenwuDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.cl.entity.ShixunrenwuEntity" id="shixunrenwuMap">
+        <result property="renwumingcheng" column="renwumingcheng"/>
+        <result property="renwutupian" column="renwutupian"/>
+        <result property="renwufenlei" column="renwufenlei"/>
+        <result property="renwuchangjing" column="renwuchangjing"/>
+        <result property="renwunandu" column="renwunandu"/>
+        <result property="renwujianjie" column="renwujianjie"/>
+        <result property="fabushijian" column="fabushijian"/>
+        <result property="renwuxiangqing" column="renwuxiangqing"/>
+    </resultMap>
+
+    <select id="selectListView"
+		resultType="com.cl.entity.view.ShixunrenwuView" >
+
+		SELECT  shixunrenwu.* FROM shixunrenwu  shixunrenwu 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.cl.entity.view.ShixunrenwuView" >
+		SELECT * FROM shixunrenwu  shixunrenwu <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+</mapper>
